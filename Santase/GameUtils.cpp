@@ -16,6 +16,7 @@ void initGame(Game& g) {
     initPlayer(g.p1, "Player 1");
     initPlayer(g.p2, "Player 2");
     g.currentPlayer = 1;
+    g.isTableEmpty = true;
 }
 
 void dealInitialCards(Game& g) {
@@ -29,37 +30,72 @@ void dealInitialCards(Game& g) {
     }
 }
 
+void resetRound(Game& g) {
+    g.p1.cardCount = 0;
+    g.p2.cardCount = 0;
+    g.currentPlayer = 1;
+    g.isTableEmpty = true;
+}
+
 void runGameLoop(Game& g) {
     char command[50];
     bool running = true;
+    int playIndex = -1;
 
-    cout << "Santase Pre-Alpha v0.1" << endl;
-    cout << "Type 'start' or 'quit'." << endl;
+    cout << "Santase Alpha v0.2" << endl;
 
     while (running) {
-        cout << "> ";
+        if (g.currentPlayer == 1) cout << "Player 1 > ";
+        else cout << "Player 2 > ";
         cin >> command;
 
         if (stringsMatch(command, "start")) {
-            initGame(g);
+            resetRound(g);
             initDeck(g.deck);
             shuffleDeck(g.deck);
             dealInitialCards(g);
 
-            g.trumpCard = g.deck.cards[g.deck.topIndex];
-            g.deck.cards[g.deck.topIndex] = g.deck.cards[23];
-            g.deck.cards[23] = g.trumpCard;
+            int top = g.deck.topIndex;
+            Card trump = g.deck.cards[top];
+            g.deck.cards[top] = g.deck.cards[23];
+            g.deck.cards[23] = trump;
+            g.trumpCard = trump;
             g.trumpSuit = g.trumpCard.suit;
 
-            cout << "Game started. Trump is: ";
-            printCard(g.trumpCard);
-            cout << endl;
+            cout << "Round Started." << endl;
+        }
+        else if (stringsMatch(command, "hand")) {
+            if (g.currentPlayer == 1) printHand(g.p1);
+            else printHand(g.p2);
+        }
+        else if (stringsMatch(command, "play")) {
+            cin >> playIndex;
+            Player* curr = (g.currentPlayer == 1) ? &g.p1 : &g.p2;
+
+            if (playIndex >= 0 && playIndex < curr->cardCount) {
+                Card played = curr->hand[playIndex];
+
+                for (int i = playIndex; i < curr->cardCount - 1; i++) {
+                    curr->hand[i] = curr->hand[i + 1];
+                }
+                curr->cardCount--;
+
+                cout << "Played: ";
+                printCard(played);
+                cout << endl;
+
+                if (g.isTableEmpty) {
+                    g.cardOnTable = played;
+                    g.isTableEmpty = false;
+                    g.currentPlayer = (g.currentPlayer == 1) ? 2 : 1;
+                }
+                else {
+                    g.isTableEmpty = true;
+                }
+            }
         }
         else if (stringsMatch(command, "quit")) {
             running = false;
-        }
-        else {
-            cout << "Unknown command." << endl;
         }
     }
 }

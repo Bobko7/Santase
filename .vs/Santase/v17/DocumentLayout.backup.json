@@ -46,11 +46,24 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GameUtils.cpp",
+              "DocumentMoniker": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\GameUtils.cpp",
+              "RelativeDocumentMoniker": "Santase\\GameUtils.cpp",
+              "ToolTip": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\GameUtils.cpp",
+              "RelativeToolTip": "Santase\\GameUtils.cpp",
+              "ViewState": "AgIAACwAAAAAAAAAAAAwwGQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-01-22T15:45:25.976Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -62,8 +75,7 @@
               "RelativeToolTip": "Santase\\Deck.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-22T15:45:16.781Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-22T15:45:16.781Z"
             },
             {
               "$type": "Document",
@@ -103,19 +115,6 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "GameUtils.cpp",
-              "DocumentMoniker": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\GameUtils.cpp",
-              "RelativeDocumentMoniker": "Santase\\GameUtils.cpp",
-              "ToolTip": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\GameUtils.cpp",
-              "RelativeToolTip": "Santase\\GameUtils.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-22T15:45:25.976Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 6,
               "Title": "Card.cpp",
               "DocumentMoniker": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\Card.cpp",
@@ -134,7 +133,7 @@
               "RelativeDocumentMoniker": "Santase\\GameUtils.h",
               "ToolTip": "C:\\Users\\BOBY\\Desktop\\Santase\\Santase\\GameUtils.h",
               "RelativeToolTip": "Santase\\GameUtils.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-01-22T15:44:43.103Z",
               "EditorCaption": ""
@@ -161,8 +160,7 @@
               "RelativeToolTip": "Santase\\Santase.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-01-22T15:43:32.843Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-22T15:43:32.843Z"
             },
             {
               "$type": "Bookmark",

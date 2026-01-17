@@ -19,3 +19,4 @@ bool stringsMatch(char input[], const char target[]);
 void initGame(Game& g);
 void dealInitialCards(Game& g);
 void runGameLoop(Game& g);
+void resetRound(Game& g);
