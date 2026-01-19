@@ -20,3 +20,5 @@ void initGame(Game& g);
 void dealInitialCards(Game& g);
 void runGameLoop(Game& g);
 void resetRound(Game& g);
+int getCardPoints(Card c);
+int determineTrickWinner(Card c1, Card c2, Suit trump);

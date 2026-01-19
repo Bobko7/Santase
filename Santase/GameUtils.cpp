@@ -12,6 +12,27 @@ bool stringsMatch(char input[], const char target[]) {
     return (input[i] == '\0' && target[i] == '\0');
 }
 
+int getCardPoints(Card c) {
+    if (c.rank == NINE) return 0;
+    if (c.rank == JACK) return 2;
+    if (c.rank == QUEEN) return 3;
+    if (c.rank == KING) return 4;
+    if (c.rank == TEN) return 10;
+    if (c.rank == ACE) return 11;
+    return 0;
+}
+
+int determineTrickWinner(Card c1, Card c2, Suit trump) {
+    if (c1.suit == c2.suit) {
+        if (getCardPoints(c1) > getCardPoints(c2)) return 1;
+        if (getCardPoints(c2) > getCardPoints(c1)) return 2;
+        if (c1.rank > c2.rank) return 1;
+        else return 2;
+    }
+    if (c2.suit == trump) return 2;
+    return 1;
+}
+
 void initGame(Game& g) {
     initPlayer(g.p1, "Player 1");
     initPlayer(g.p2, "Player 2");
@@ -42,7 +63,7 @@ void runGameLoop(Game& g) {
     bool running = true;
     int playIndex = -1;
 
-    cout << "Santase Alpha v0.2" << endl;
+    cout << "Santase Beta v0.8" << endl;
 
     while (running) {
         if (g.currentPlayer == 1) cout << "Player 1 > ";
@@ -90,7 +111,36 @@ void runGameLoop(Game& g) {
                     g.currentPlayer = (g.currentPlayer == 1) ? 2 : 1;
                 }
                 else {
+                    Card first = g.cardOnTable;
+                    Card second = played;
+
+                    int winnerCode = determineTrickWinner(first, second, g.trumpSuit);
+                    int winnerId = (g.currentPlayer == 2) ? ((winnerCode == 1) ? 1 : 2) : ((winnerCode == 1) ? 2 : 1);
+
+                    cout << "Winner of trick: Player " << winnerId << endl;
+
+                    int pts = getCardPoints(first) + getCardPoints(second);
+                    if (winnerId == 1) g.p1.roundPoints += pts;
+                    else g.p2.roundPoints += pts;
+
+                    if (g.deck.topIndex < 24) {
+                        if (winnerId == 1) {
+                            g.p1.hand[g.p1.cardCount++] = drawCard(g.deck);
+                        }
+                        else {
+                            g.p2.hand[g.p2.cardCount++] = drawCard(g.deck);
+                        }
+
+                        if (winnerId == 1) {
+                            g.p2.hand[g.p2.cardCount++] = drawCard(g.deck);
+                        }
+                        else {
+                            g.p1.hand[g.p1.cardCount++] = drawCard(g.deck);
+                        }
+                    }
+
                     g.isTableEmpty = true;
+                    g.currentPlayer = winnerId;
                 }
             }
         }
