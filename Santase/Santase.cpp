@@ -1,10 +1,16 @@
 #include <iostream>
+#include <ctime>
+#include <cstdlib>
 #include "GameUtils.h"
 
 using namespace std;
 
 int main() {
-    Game game;
-    runGameLoop(game);
+    srand(time(0));
+
+    Game myGame;
+    initGame(myGame);
+    runGameLoop(myGame);
+
     return 0;
 }

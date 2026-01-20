@@ -1,24 +1,30 @@
 #pragma once
-#include "Player.h"
 #include "Deck.h"
+#include "Player.h"
 
 struct Game {
+    Deck deck;
     Player p1;
     Player p2;
-    Deck deck;
+
     Card trumpCard;
-    int trumpSuit;
-    int currentPlayer;
+    Suit trumpSuit;
     bool isTrumpDefined;
+
+    int currentPlayer;
     bool isTalonClosed;
-    bool isTableEmpty;
+
     Card cardOnTable;
+    bool isTableEmpty;
 };
 
 bool stringsMatch(char input[], const char target[]);
-void initGame(Game& g);
-void dealInitialCards(Game& g);
-void runGameLoop(Game& g);
+bool hasSuit(Player p, Suit s);
 void resetRound(Game& g);
-int getCardPoints(Card c);
+bool isValidMove(Game& g, Player p, int cardIndex);
+int calculateGamePoints(int loserPoints);
+
+void initGame(Game& g);
+void runGameLoop(Game& g);
 int determineTrickWinner(Card c1, Card c2, Suit trump);
+void dealInitialCards(Game& g);
